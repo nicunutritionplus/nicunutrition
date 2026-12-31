@@ -6,7 +6,7 @@
 <title>About Us | NICU Nutrition</title>
 <meta name="description" content="Learn about NICU Nutrition's mission to empower mothers of preterm infants and narrow racial and ethnic disparities in breastfeeding initiation.">
 <link rel="icon" href="assets/img/logo.png">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
@@ -93,7 +93,30 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Contact Us</h2>
+        <p>Have a question or a suggestion? We'd love to hear from you.</p>
       </div>
+      <form class="contact-form">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name" maxlength="200">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" maxlength="254">
+        </div>
+        <div class="wide">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="50">
+        </div>
+        <div class="wide">
+          <label for="message">Message or suggestions</label>
+          <textarea id="message" name="message" rows="5" required maxlength="1900"></textarea>
+        </div>
+        <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="wide form-fine-print">Please don't include private medical information.</p>
+        <div class="wide"><button type="submit" class="btn">Send</button></div>
+        <p class="wide form-status" role="status"></p>
+      </form>
       <div class="contact-note">
         <p>For urgent lactation support during your NICU stay, please notify your bedside nurse or call the UAB lactation team directly at <a href="tel:2059758334">205-975-8334</a>.</p>
       </div>
@@ -121,6 +144,6 @@
   <button id="cookie-accept">Accept</button>
 </div>
 
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
