@@ -1,5 +1,5 @@
 // Google Apps Script web app that saves both forms (setup: contact-form/Code.gs).
-var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzKMnkzbKhUgElElcqKkiWUdAFGVWj7X1atQ8jXamlISC6qKtIQ9UhorPlU54qpzJ27/exec";
+var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyGdRFtEvwp1eJCjuP6lZQmINKha-z5eelAWOPkVYq6DjoGeq-VHc18PUk01eSySDIe/exec";
 
 document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
