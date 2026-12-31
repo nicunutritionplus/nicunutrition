@@ -438,21 +438,7 @@ section.tight { padding: 40px 0; }
 
 /* ---------- Contact form ---------- */
 
-.contact-wrap {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-}
-
-@media (max-width: 800px) {
-  .contact-wrap { grid-template-columns: 1fr; }
-}
-
-.contact-frame { width: 100%; height: 1150px; border: 0; }
-
-.form-fine-print { font-size: 12px; color: var(--grey); }
-.form-fine-print a { color: var(--grey); text-decoration: underline; }
+.contact-note { max-width: 640px; margin: 0 auto; text-align: center; }
 
 /* ---------- Partners ---------- */
 
@@ -469,18 +455,6 @@ section.tight { padding: 40px 0; }
   width: auto;
   border-radius: var(--radius);
 }
-
-/* ---------- Newsletter ---------- */
-
-.newsletter {
-  background: var(--ink);
-  color: #fff;
-  text-align: center;
-  padding: 56px 24px;
-}
-
-.newsletter h2 { margin: 0 0 10px; font-size: 24px; }
-.newsletter p { color: #cfc7d8; margin: 0 0 26px; }
 
 /* ---------- Footer ---------- */
 
