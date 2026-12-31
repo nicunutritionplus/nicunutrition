@@ -1,6 +1,3 @@
-// Google Apps Script web app that saves both forms (setup: contact-form/Code.gs).
-var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyGdRFtEvwp1eJCjuP6lZQmINKha-z5eelAWOPkVYq6DjoGeq-VHc18PUk01eSySDIe/exec";
-
 document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".site-nav");
@@ -23,30 +20,4 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
-
-  function connectForm(selector, thanks) {
-    var form = document.querySelector(selector);
-    if (!form) return;
-    var status = form.querySelector(".form-status");
-    var button = form.querySelector("button[type=submit]");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      button.disabled = true;
-      status.textContent = "Sending…";
-      fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form) })
-        .then(function (res) { return res.json(); })
-        .then(function (result) {
-          if (!result.ok) throw new Error(result.error);
-          form.reset();
-          status.textContent = thanks;
-        })
-        .catch(function () {
-          status.textContent = "Sorry, something went wrong and this was not sent. Please try again later.";
-        })
-        .then(function () { button.disabled = false; });
-    });
-  }
-
-  connectForm(".newsletter-form", "Thanks for signing up!");
-  connectForm(".contact-form", "Thanks for reaching out! We'll be in touch soon.");
 });
