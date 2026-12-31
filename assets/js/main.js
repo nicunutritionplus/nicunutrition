@@ -23,8 +23,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var form = document.querySelector(".contact-form");
   if (form) {
-    // Shared with nicunutritionplus.com: rows land in the "NICU Nutrition Plus contacts" sheet.
-    var endpoint = "https://script.google.com/macros/s/AKfycbyoOD96XnMSBOCp8oQDky5QMBuy5CBvY7IEQAAKZ5dCwmGtORf4fKlNPx5kl1xfc6ia/exec";
+    // Script: contact-form/Code.gs in the nicunutritionplus repository. It uses the Institution value
+    // below to save these messages in their own sheet, apart from the newsletter list.
+    var endpoint = "https://script.google.com/macros/s/AKfycbw7mxzVNHlPWB1Y3o6BW6twWPW8xYsERA3AI--0C-AJHzUbvjsK0RUrGDf5tB2Nf-isDw/exec";
     var status = form.querySelector(".form-status");
     var button = form.querySelector("button");
     form.addEventListener("submit", function (e) {
@@ -33,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var data = new URLSearchParams();
       data.append("name", value("name"));
       data.append("email", value("email"));
-      // The sheet has no source or phone column, so Institution marks the site and the message carries the phone.
+      // The script has no phone field, so the message carries the phone number.
       data.append("institution", "nicunutrition.com");
       data.append("message", (value("phone") ? "Phone: " + value("phone") + "\n" : "") + value("message"));
       data.append("updates", "no");
