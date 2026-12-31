@@ -6,7 +6,7 @@
 <title>About Us | NICU Nutrition</title>
 <meta name="description" content="Learn about NICU Nutrition's mission to empower mothers of preterm infants and narrow racial and ethnic disparities in breastfeeding initiation.">
 <link rel="icon" href="assets/img/logo.png">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -97,22 +97,29 @@
       </div>
       <div class="contact-wrap">
         <form class="contact-form">
+          <input type="hidden" name="form" value="contact">
+          <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div>
             <label for="name">Name</label>
-            <input type="text" id="name" name="name">
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="200">
           </div>
           <div>
             <label for="email">Email*</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" required autocomplete="email" maxlength="254">
           </div>
           <div>
             <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone">
+            <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="50">
+          </div>
+          <div>
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" rows="5" maxlength="5000"></textarea>
           </div>
           <div>
             <button type="submit" class="btn">Send</button>
           </div>
-          <p class="form-fine-print">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
+          <p class="form-status" role="status"></p>
+          <p class="form-fine-print">Please don't include private medical information in your message.</p>
         </form>
         <div>
           <p>For urgent lactation support during your NICU stay, please notify your bedside nurse or call the UAB lactation team directly at <a href="tel:2059758334">205-975-8334</a>.</p>
@@ -142,6 +149,6 @@
   <button id="cookie-accept">Accept</button>
 </div>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

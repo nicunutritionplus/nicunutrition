@@ -1,3 +1,6 @@
+// Google Apps Script web app that saves both forms (setup: contact-form/Code.gs).
+var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwflss9fLct6fFx5QT4_DIqkCIN8sQ2srXI11409SsPZgz226lh8cxMX7Thjj4iRNMg/exec";
+
 document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".site-nav");
@@ -21,19 +24,29 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  var newsletterForm = document.querySelector(".newsletter-form");
-  if (newsletterForm) {
-    newsletterForm.addEventListener("submit", function (e) {
+  function connectForm(selector, thanks) {
+    var form = document.querySelector(selector);
+    if (!form) return;
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector("button[type=submit]");
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      newsletterForm.innerHTML = "<p style=\"color:#fff;font-weight:700;\">Thanks for signing up!</p>";
+      button.disabled = true;
+      status.textContent = "Sending…";
+      fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form) })
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (!result.ok) throw new Error(result.error);
+          form.reset();
+          status.textContent = thanks;
+        })
+        .catch(function () {
+          status.textContent = "Sorry, something went wrong and this was not sent. Please try again later.";
+        })
+        .then(function () { button.disabled = false; });
     });
   }
 
-  var contactForm = document.querySelector(".contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      contactForm.innerHTML = "<p style=\"font-weight:700;\">Thanks for reaching out! We'll be in touch soon.</p>";
-    });
-  }
+  connectForm(".newsletter-form", "Thanks for signing up!");
+  connectForm(".contact-form", "Thanks for reaching out! We'll be in touch soon.");
 });

@@ -6,7 +6,8 @@ Static rebuild of [nicunutrition.com](https://www.nicunutrition.com), a resource
 
 - `index.html`, `about.html`, `faq.html`, `resources.html`, `espanol.html` — the five site pages
 - `assets/css/style.css` — shared styles
-- `assets/js/main.js` — nav toggle, cookie banner, form stubs
+- `assets/js/main.js` — nav toggle, cookie banner, form submission
+- `contact-form/Code.gs` — Google Apps Script that saves sign-ups and contact messages to a Google Sheet
 - `assets/img/` — site imagery
 - `assets/pdf/` — downloadable handouts
 - `_source/` — original Word-exported HTML/docx files and raw media kept for reference; not part of the published site

@@ -6,7 +6,7 @@
 <title>NICU Nutrition | Breast Milk Feeding for Preterm Infants</title>
 <meta name="description" content="NICU Nutrition helps mothers of preterm infants navigate breast milk feeding in the NICU, from tiny beginnings to strong endings.">
 <link rel="icon" href="assets/img/logo.png">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -81,10 +81,13 @@
   <div class="newsletter">
     <div class="wrap">
       <h2>Subscribe</h2>
-      <p>Sign up to hear from us about specials, sales, and events.</p>
+      <p>Get updates on breast milk and NICU nutrition resources.</p>
       <form class="newsletter-form">
-        <input type="email" placeholder="Email" required aria-label="Email">
+        <input type="hidden" name="form" value="signup">
+        <input class="form-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" name="email" placeholder="Email" required aria-label="Email" autocomplete="email" maxlength="254">
         <button type="submit" class="btn">Sign Up</button>
+        <p class="form-status" role="status"></p>
       </form>
     </div>
   </div>
@@ -111,6 +114,6 @@
 </div>
 <script data-goatcounter="https://nicunutrition1.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
