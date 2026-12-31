@@ -471,6 +471,12 @@ section.tight { padding: 40px 0; }
 
 .contact-form textarea { min-height: 120px; resize: vertical; }
 
+.form-trap { position: absolute; left: -9999px; }
+.contact-form .form-trap, .newsletter-form .form-trap { width: 1px; min-width: 0; flex: none; }
+.form-status { margin: 0; font-weight: 700; }
+.form-status:empty { display: none; }
+.newsletter-form .form-status { flex-basis: 100%; margin: 0; color: #fff; }
+
 .form-fine-print { font-size: 12px; color: var(--grey); }
 .form-fine-print a { color: var(--grey); text-decoration: underline; }
 
