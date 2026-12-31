@@ -2,7 +2,8 @@
 // on the "Messages" tab, and emails the sheet owner about each new contact message.
 //
 // SETUP (once): in the Google Sheet open Extensions > Apps Script, delete everything there,
-// paste this whole file, and Save. Then Deploy > New deployment > gear icon > Web app,
+// paste this whole file, and Save. Choose testSetup next to Run, click Run, and allow access:
+// a test row should appear in the sheet. Then Deploy > New deployment > gear icon > Web app,
 // Execute as: Me, Who has access: Anyone > Deploy > Authorize access. If Google says it
 // "hasn't verified this app", click Advanced > Go to (project name) > Allow.
 // Copy the Web app URL (ends in /exec) into FORM_ENDPOINT at the top of assets/js/main.js.
@@ -10,6 +11,8 @@
 // LATER CHANGES: Save, then Deploy > Manage deployments > pencil icon > Version: New version > Deploy
 // (this keeps the same URL).
 
+// The long code in the sheet's web address, between /d/ and /edit.
+var SHEET_ID = '1tFeMrnjepgfRybV0AXg-htY4FKWgBoi4e2OHyfOO3QE';
 var SIGNUPS = { name: 'Sign-ups', headers: ['Submitted', 'Email'] };
 var MESSAGES = { name: 'Messages', headers: ['Submitted', 'Name', 'Email', 'Phone', 'Message'] };
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,12 +43,18 @@ function doGet() {
   return json({ ok: true, service: 'NICU Nutrition forms' });
 }
 
+// Run this from the editor to grant permissions and confirm that saving and email alerts work.
+function testSetup() {
+  save(MESSAGES, [new Date(), 'Test', 'test@example.com', '', 'Setup test. You can delete this row.']);
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'NICU Nutrition forms: test', 'Email alerts are working.');
+}
+
 // Pass uniqueEmail to skip addresses that are already in column B.
 function save(tab, row, uniqueEmail) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SpreadsheetApp.openById(SHEET_ID);
     var sheet = ss.getSheetByName(tab.name) || ss.insertSheet(tab.name);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(tab.headers);
